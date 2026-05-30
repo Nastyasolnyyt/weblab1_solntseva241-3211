@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{{ post.title }}</h1>
+    <p>Автор: {{ post.author }}, {{ post.date.strftime('%d.%m.%Y') }}</p>
+    <img src="{{ url_for('static', filename='images/' + post.image_id) }}" alt="{{ post.title }}" style="max-width: 100%; height: auto;">
+    
+    <div style="height: 50px;"></div>
+
+    <div style="text-align: justify;">
+        {{ post.text }}
+    </div>
+    <div style="height: 50px;"></div>
+    <h3>Оставьте комментарий</h3>
+    <form method="POST">
+        <textarea name="comment_text" rows="4" style="width: 100%;"></textarea>
+        <br>
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+
+    <div style="height: 50px;"></div>+
+
+    {% for comment in post.comments %}
+        <div style="margin-bottom: 20px;">
+            <strong>{{ comment.author }}</strong>
+            <p>{{ comment.text }}</p>
+
+            {% if comment.replies %}
+                {% for reply in comment.replies %}
+                    <div style="margin-left: 50px; border-left: 2px solid #ccc; padding-left: 10px;">
+                        <strong>{{ reply.author }}</strong>
+                        <p>{{ reply.text }}</p>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    {% endfor %}
+
+{% endblock %}
